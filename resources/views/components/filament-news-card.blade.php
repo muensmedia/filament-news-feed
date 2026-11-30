@@ -1,0 +1,51 @@
+@props([
+    'news',
+    'index' => 0,
+    'preview' => false,
+    'dashboard' => false,
+])
+
+<div {{ $attributes->class(['filament-news-card', 'filament-news-card--dashboard' => $dashboard]) }}>
+    <x-filament::section
+        :heading="$news->headline"
+        :description="'Veröffentlicht am ' . ($news->published_at ?? now())->translatedFormat('d.m.Y')"
+        :collapsible="!$preview && !$dashboard"
+        :collapsed="!$preview && !$dashboard && ($index !== 0 || $news->is_read)"
+        :icon="$news->type?->getIcon()"
+        :icon-color="$news->type?->getColor() ?? 'gray'"
+    >
+        <x-slot name="afterHeader">
+            @if (!$news->is_read && !$dashboard)
+                <x-filament::badge
+                    :size="\Filament\Support\Enums\Size::ExtraLarge"
+                    :color="\Filament\Support\Colors\Color::Emerald"
+                >
+                    Neu!
+                </x-filament::badge>
+            @endif
+            @if($dashboard)
+                <x-filament::button :tag="'a'" :href="\Muensmedia\FilamentNewsFeed\Filament\Pages\FilamentNewsFeedPage::getUrl()">
+                    Weitere Informationen
+                </x-filament::button>
+            @endif
+        </x-slot>
+
+        @if(!$dashboard)
+            <div class="filament-news__content">
+                {!! $news->content !!}
+            </div>
+        @endif
+
+        @if (!$preview && !$dashboard)
+            <x-slot name="footer">
+                <x-filament::button
+                    size="sm"
+                    :color="$news->is_read ? 'gray' : 'primary'"
+                    wire:click="{{ $news->is_read ? 'markFilamentNewsAsUnread' : 'markFilamentNewsAsRead' }}('{{ $news->uuid }}')"
+                >
+                    {{ $news->is_read ? 'Als ungelesen markieren' : 'Als gelesen markieren' }}
+                </x-filament::button>
+            </x-slot>
+        @endif
+    </x-filament::section>
+</div>

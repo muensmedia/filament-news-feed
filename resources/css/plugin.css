@@ -1,0 +1,91 @@
+.filament-news-card .fi-section-header-icon {
+    align-self: center;
+}
+.filament-news-card .attachment__caption {
+    display: none;
+}
+.filament-news-card .filament-news__content {
+    img {
+        max-width: 600px;
+    }
+    & h2 {
+        color: #111827;
+        font-weight: 700;
+        font-size: 1.5em;
+        margin-bottom: 0.5em;
+        line-height: 1.3333333;
+    }
+    & h3{
+        color: #111827;
+        font-weight: 600;
+        font-size: 1.25em;
+        margin-bottom: 0.3em;
+        line-height: 1.6;
+    }
+    & ul {
+        list-style: outside;
+        margin-left: 1em;
+    }
+    & ol {
+        list-style: decimal;
+        padding-inline-start: 1em;
+    }
+    & blockquote {
+        font-weight: 500;
+        font-style: italic;
+        color: #111827;
+        border-inline-start-width: .25rem;
+        border-inline-start-color: #e5e7eb;
+        quotes: "“" "”" "‘" "’";
+        padding-inline-start: 1em;
+    }
+    & a{
+        text-decoration: underline;
+    }
+    & pre{
+        color: #e5e7eb;
+        background-color: #1f2937;
+        overflow-x: auto;
+        font-weight: 400;
+        font-size: .875em;
+        line-height: 1.7142857;
+        margin-top: 1.7142857em;
+        margin-bottom: 1.7142857em;
+        border-radius: .375rem;
+        padding-top: .8571429em;
+        padding-inline-end: 1.1428571em;
+        padding-bottom: .8571429em;
+        padding-inline-start: 1.1428571em;
+    }
+}
+.filament-news-card--dashboard .fi-section-content-ctn {
+    display: none !important;
+}
+
+.fi-section-header-icon{
+    align-self: center;
+}
+.filament-news__content{
+    .attachment__caption{
+        display:none;
+    }
+    & h2{
+        color: #111827;
+        font-weight: 700;
+        font-size: 1.5em;
+        margin-bottom: 0.5em;
+        line-height: 1.3333333;
+    }
+    & ul{
+        list-style: inside;
+    }
+    & blockquote{
+        font-weight: 500;
+        font-style: italic;
+        color: #111827;
+        border-inline-start-width: .25rem;
+        border-inline-start-color: #e5e7eb;
+        quotes: "“" "”" "‘" "’";
+        padding-inline-start: 1em;
+    }
+}

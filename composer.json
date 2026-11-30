@@ -1,0 +1,28 @@
+{
+    "name": "muensmedia/filament-news-feed",
+    "description": "A short description of your package",
+    "keywords": ["laravel", "filament", "news"],
+    "homepage": "https://muensmedia.de/",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {"Muensmedia\\FilamentNewsFeed\\": "src/"}
+    },
+    "authors": [
+        {
+            "name": "Josef Brennecke",
+            "email": "j.brennecke@muensmedia.de"
+        }
+    ],
+    "require": {
+        "php": "^8.3 || ^8.4 || ^8.5 || ^8.6",
+        "laravel/framework": "^12.0 || ^13.0",
+        "filament/filament": "^4.0 || ^5.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Muensmedia\\FilamentNewsFeed\\FilamentNewsFeedServiceProvider"
+            ]
+        }
+    }
+}
