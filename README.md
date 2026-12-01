@@ -27,7 +27,7 @@ This repo is **not affiliated with, endorsed by, or maintained by Filament.**
 
 ### Require the package
 ```bash
-composer require muensmedia/sentry-http-context
+composer require muensmedia/filament-news-feed
 ```
 
 ### Publish and run migration
