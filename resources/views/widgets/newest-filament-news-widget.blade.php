@@ -1,4 +1,4 @@
-<div class="contents">
+<div class="filament-news-card-outer">
     @if(filled($news))
         <x-filament-widgets::widget >
             <x-filament-news-feed::filament-news-card

@@ -54,7 +54,6 @@ class FilamentNewsFeedPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        $be = "happy";
         if($this->registerWithPage)
             $panel->pages([
                $this->page

@@ -21,7 +21,7 @@ class NewestFilamentNewsWidget extends Widget
             'news' => FilamentNews::query()
                 ->whereNotNull('published_at')
                 ->withExists([
-                    'users as is_read' => fn ($query) => $query->where('users.id', $user->getKey()),
+                    'users as is_read' => fn ($query) => $query->where('users.'.$user->getKeyName(), $user->getKey()),
                 ])
                 ->whereNotIn('uuid', $user->filamentNews()->pluck('uuid'))
                 ->orderByDesc('published_at')
