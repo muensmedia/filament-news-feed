@@ -1,6 +1,6 @@
 {
     "name": "muensmedia/filament-news-feed",
-    "description": "A short description of your package",
+    "description": "This package adds a news feed to any Filament dashboard, allowing you to inform your users of recent updates, upcoming maintenance or other interesting things they should know about.",
     "keywords": ["laravel", "filament", "news"],
     "homepage": "https://muensmedia.de/",
     "license": "MIT",

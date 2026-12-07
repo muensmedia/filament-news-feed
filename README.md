@@ -1,8 +1,21 @@
+<div align="center">
+
 # Filament News Feed
+
 **A [MÜNSMEDIA](https://muensmedia.de) project.**
 
 This repo is **not affiliated with, endorsed by, or maintained by Filament.**
+</div>
 
+This package adds a **news feed** to any Filament dashboard, allowing you to inform your users of recent updates, upcoming maintenance or other interesting things they should know about.
+
+The plugin comes with a *news list*, *editing UI* and a *latest news* widget. Each news feed entry can individually be marked as "read" by the users. 
+
+## Requirements
+
+- PHP v8.3 – v8.6
+- Laravel v12 - v13
+- [`filament/filament`](https://github.com/filamentphp/filament) v4 - v5
 
 ## Preview
 
@@ -16,12 +29,6 @@ This repo is **not affiliated with, endorsed by, or maintained by Filament.**
 <div align="center">
     <img src="./.github/images/news-feed.png" style="max-width: 80%;" alt=""/>
 </div>
-
-## Requirements
-
-- PHP v8.3 – v8.6
-- Laravel v12 - v13
-- [`filament/filament`](https://github.com/filamentphp/filament) v4 - v5
 
 ## Installation
 
@@ -95,7 +102,10 @@ FilamentNewsFeedPlugin::make()
 
 Built and maintained by [MÜNSMEDIA](https://muensmedia.de).
 
-An independent, unofficial package.
+## Contributions
+
+If you find any issues with this package or have ideas for future developments, please create an issue.
+We will also gladly review and accept pull requests to improve this package.
 
 ## License
 
