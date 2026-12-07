@@ -40,14 +40,14 @@ composer require muensmedia/filament-news-feed
 ### Publish and run migration
 
 ```bash
-artisan vendor:publish --tag=filament-news-feed-migrations &&
-artisan migrate
+php artisan vendor:publish --tag=filament-news-feed-migrations &&
+php artisan migrate
 ```
 
 ### (optional) Publish Blade views
 
 ```bash
-artisan vendor:publish --tag=filament-news-feed-views
+php artisan vendor:publish --tag=filament-news-feed-views
 ```
 
 ### Add traits to User Model
