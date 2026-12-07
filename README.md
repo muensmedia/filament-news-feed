@@ -84,11 +84,15 @@ public function panel(Panel $panel): Panel
         //...
         ->plugins([
             FilamentNewsFeedPlugin::make()
-        ]);
+        ])
+        // Optionally add the widget as well, if you want to use it
+        ->widgets([
+            NewestFilamentNewsWidget::class,
+        ])
 }
 ```
 
-### (optional) configure Page and Resource
+### (optional) Configure Page and Resource
 
 ```php
 // You can extend both FilamentNewsPage and FilamentNewsResource
