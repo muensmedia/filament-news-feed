@@ -12,7 +12,6 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
-use Filament\Support\Enums\Size;
 use Muensmedia\FilamentNewsFeed\Enums\FilamentNewsTypeEnum;
 use Muensmedia\FilamentNewsFeed\Filament\Resources\FilamentNewsResource\Pages\CreateFilamentNews;
 use Muensmedia\FilamentNewsFeed\Filament\Resources\FilamentNewsResource\Pages\EditFilamentNews;
@@ -42,8 +41,15 @@ class FilamentNewsResource extends Resource
     protected static ?string $model = FilamentNews::class;
     protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $label = 'Neuigkeit';
-    protected static ?string $pluralLabel = 'Neuigkeiten';
+    public static function getModelLabel(): string
+    {
+        return __('filament-news-feed::table.record');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('filament-news-feed::table.records');
+    }
 
     public static function canAccess(): bool
     {
@@ -58,17 +64,20 @@ class FilamentNewsResource extends Resource
         $user = Auth::user();
         return $schema
             ->schema([
-                Section::make()->heading('Generelle Informationen')
+                Section::make()
+                    ->heading(__('filament-news-feed::form.headlines.common'))
                     ->columnSpanFull()
                     ->columns(2)
                     ->schema([
                         Grid::make()->columnSpanFull()->schema([
-                            TextInput::make('name')->label('Interner Bezeichner')->required(),
+                            TextInput::make('name')
+                                ->label(__('filament-news-feed::form.fields.identifier'))
+                                ->required(),
                             ToggleButtons::make('publication')
                                 ->visible(fn(string $operation) => $operation !== 'create')
                                 ->options([
-                                    false => 'nicht veröffentlicht',
-                                    true => 'veröffentlicht',
+                                    false => __('filament-news-feed::form.fields.published_values.unpublished'),
+                                    true => __('filament-news-feed::form.fields.published_values.published'),
                                 ])
                                 ->colors([
                                     false => Color::Amber,
@@ -77,50 +86,50 @@ class FilamentNewsResource extends Resource
                                 ->formatStateUsing(fn (?FilamentNews $record) => filled($record?->published_at) ? 1 : 0)
                                 ->dehydrated(false)
                                 ->grouped()
-                                ->label('Veröffentlicht')
+                                ->label(__('filament-news-feed::form.fields.published'))
                         ]),
                         Hidden::make('creator_uuid')
                             ->default($user->getKey()),
                         TextInput::make('creator.name')
                             ->visibleOn(['edit', 'view'])
                             ->formatStateUsing(fn (?FilamentNews $record) => $record?->creator?->getNewsMaintainerName())
-                            ->label('Ersteller')
+                            ->label(__('filament-news-feed::form.fields.creator'))
                             ->readOnly()
                             ->disabled()
                             ->dehydrated(false),
                         DateTimePicker::make('published_at')
                             ->visibleOn(['edit', 'view'])
-                            ->label('Veröffentlicht am')
+                            ->label(__('filament-news-feed::form.fields.published_at'))
                             ->readOnly()
                             ->disabled()
                             ->dehydrated(false),
                     ]),
-                Section::make()->heading('Inhalt')
+                Section::make()
+                    ->heading(__('filament-news-feed::form.headlines.content'))
                     ->columnSpanFull()
-                    ->columns(2)
                     ->schema([
                         TextInput::make('headline')
-                            ->label('Überschrift')
+                            ->label(__('filament-news-feed::form.fields.headline'))
                             ->required(),
                         Select::make('type')
-                            ->label('Typ')
+                            ->label(__('filament-news-feed::form.fields.type'))
                             ->selectablePlaceholder(false)
                             ->default(FilamentNewsTypeEnum::INFO)
                             ->options(FilamentNewsTypeEnum::class)
                             ->required(),
                         RichEditor::make('content')
-                            ->label('Inhalt')
+                            ->label(__('filament-news-feed::form.fields.content'))
                             ->columnSpanFull()
                             ->required(),
                     ]),
-                Section::make()->heading('Vorschau')
+                Section::make()->heading(__('filament-news-feed::form.headlines.preview'))
                     ->columnSpanFull()
                     ->collapsible()
                     ->collapsed(fn(string $operation) => $operation !== 'view')
                     ->headerActions([
                         Action::make('refreshPreview')
                             ->hidden(fn(string $operation) => $operation === 'view')
-                            ->label('Aktualisieren')
+                            ->label(__('filament-news-feed::form.update_preview'))
                             ->icon('heroicon-o-arrow-path')
                             ->action(fn () => null),
                     ])
@@ -129,8 +138,8 @@ class FilamentNewsResource extends Resource
                             ->hiddenLabel()
                             ->state(function (Get $get): HtmlString {
                                 $news = (new FilamentNews)->forceFill([
-                                    'headline'     => $get('headline') ?: 'Überschrift',
-                                    'content'      => $get('content') ?: '<p>Inhalt der Neuigkeit …</p>',
+                                    'headline'     => $get('headline') ?: __('filament-news-feed::form.fields.content'),
+                                    'content'      => $get('content') ?: ('<p>' . __('filament-news-feed::form.fields.content') . '</p>'),
                                     'type'         => $get('type'),
                                     'published_at' => Carbon::now(),
                                 ]);
@@ -149,29 +158,29 @@ class FilamentNewsResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->label('Interner Bezeichner'),
+                    ->label(__('filament-news-feed::table.fields.identifier')),
                 TextColumn::make('headline')
-                    ->label('Überschrift'),
+                    ->label(__('filament-news-feed::table.fields.headline')),
                 TextColumn::make('creator.name')
                     ->formatStateUsing(fn (?FilamentNews $record) => $record?->creator?->getNewsMaintainerName())
-                    ->label('Ersteller'),
-                TextColumn::make('published_at')->label('Veröffentlicht am')
-                    ->dateTime('d.m.Y H:i')
+                    ->label(__('filament-news-feed::table.fields.creator')),
+                TextColumn::make('published_at')
+                    ->label(__('filament-news-feed::table.fields.published_at'))
+                    ->dateTime()
             ])
             ->filters([
                 SelectFilter::make('type')
-                    ->label('Typ')
+                    ->label(__('filament-news-feed::table.filters.type'))
                     ->options(FilamentNewsTypeEnum::class)
                     ->multiple(),
                 SelectFilter::make('publication')
-                    ->label('Veröffentlicht')
+                    ->label(__('filament-news-feed::table.filters.published'))
                     ->options([
-                        'published' => "Nur veröffentlicht",
-                        'not published' => "Nur nicht veröffentlicht",
+                        'published' => __('filament-news-feed::table.filters.published_values.published'),
+                        'not published' => __('filament-news-feed::table.filters.published_values.unpublished'),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
-                        $value = $data['value'];
-                        return match ($value) {
+                        return match ($data['value']) {
                             'published' => $query->whereNotNull('published_at'),
                             'not published' => $query->whereNull('published_at'),
                             default => $query,

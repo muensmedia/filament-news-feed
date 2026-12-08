@@ -49,10 +49,11 @@ php artisan migrate
 @import '../../../../vendor/muensmedia/filament-news-feed/resources/css/plugin.css';
 ```
 
-### (optional) Publish Blade views
+### (optional) Publish Blade views or translations
 
 ```bash
 php artisan vendor:publish --tag=filament-news-feed-views
+php artisan vendor:publish --tag=filament-news-feed-translations
 ```
 
 ### Add traits to User Model
@@ -106,8 +107,6 @@ FilamentNewsFeedPlugin::make()
     ->withPage(false)
     ->withResource(false);
 ```
-
-If you have multiple panels (for example, a user panel and an admin panel), you can add the plugin to multiple panels with different configurations. For example, use `withResource(false)` on the user panel to disable the UI to manage news entries, and `withPage(false)` on the admin panel to disable the "What is new" page.
 
 ## About
 

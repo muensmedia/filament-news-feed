@@ -3,6 +3,7 @@
 namespace Muensmedia\FilamentNewsFeed\Filament\Pages;
 
 use App\Models\User;
+use Illuminate\Contracts\Support\Htmlable;
 use Muensmedia\FilamentNewsFeed\Models\FilamentNews;
 use Filament\Actions\Action;
 use Filament\Pages\Page;
@@ -18,9 +19,17 @@ class FilamentNewsFeedPage extends Page
     protected static ?int $navigationSort = 999;
 
     protected string $view = 'filament-news-feed::filament.pages.filament-news-feed';
-    protected static ?string $navigationLabel = 'Was gibts Neues?';
-    protected ?string $heading = "Die Neuigkeiten im Überblick";
+
     public Collection $data;
+
+    public static function getNavigationLabel(): string {
+        return __('filament-news-feed::feed.navigation');
+    }
+
+    public function getHeading(): string
+    {
+        return __('filament-news-feed::feed.title');
+    }
 
     protected function getViewData(): array
     {
@@ -44,7 +53,7 @@ class FilamentNewsFeedPage extends Page
         $user = Auth::user();
         return [
             Action::make('markAllAsRead')
-                ->label('Alle als gelesen markieren')
+                ->label(__('filament-news-feed::feed.mark_read_all'))
                 ->requiresConfirmation()
                 ->action(fn () => $user->filamentNews()->sync(FilamentNews::query()->pluck('uuid')))
         ];

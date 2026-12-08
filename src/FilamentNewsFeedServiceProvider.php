@@ -17,6 +17,7 @@ class FilamentNewsFeedServiceProvider extends PackageServiceProvider
             ->hasMigrations([
                 '2026_11_20_150902_create_filament_news_table',
             ])
+            ->hasTranslations()
             ->hasViews();
     }
 }

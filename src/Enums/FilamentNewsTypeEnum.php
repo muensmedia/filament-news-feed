@@ -34,10 +34,6 @@ enum FilamentNewsTypeEnum:string implements HasLabel, HasColor, HasIcon
 
     public function getLabel(): ?string
     {
-        return match($this){
-            self::INFO => 'Allgemeine Information',
-            self::WARNING => 'Warnung',
-            self::RELEASE => 'Neue Funktionen',
-        };
+        return __("filament-news-feed::enum.news_type.{$this->value}");
     }
 }
