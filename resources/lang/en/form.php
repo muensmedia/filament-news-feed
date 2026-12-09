@@ -5,9 +5,10 @@ return [
         'content' => 'Content',
         'preview' => 'Preview',
     ],
-    'update_preview' => 'Update',
+    'save_and_publish' => 'Create and publish',
     'fields' => [
         'identifier' => 'Internal name',
+        'identifier_help' => 'Internal reference for this news entry. This field is not shown publicly.',
         'headline' => 'Headline',
         'type' => 'Type',
         'content' => 'Content',

@@ -5,9 +5,10 @@ return [
         'content' => 'Inhalt',
         'preview' => 'Vorschau',
     ],
-    'update_preview' => 'Aktualisieren',
+    'save_and_publish' => 'Erstellen und veröffentlichen',
     'fields' => [
         'identifier' => 'Interner Bezeichner',
+        'identifier_help' => 'Interne Referenz für diesen Newsbeitrag. Wird nicht öffentlich angezeigt.',
         'headline' => 'Überschrift',
         'type' => 'Typ',
         'content' => 'Inhalt',

@@ -72,6 +72,7 @@ class FilamentNewsResource extends Resource
                         Grid::make()->columnSpanFull()->schema([
                             TextInput::make('name')
                                 ->label(__('filament-news-feed::form.fields.identifier'))
+                                ->helperText(__('filament-news-feed::form.fields.identifier_help'))
                                 ->required(),
                             ToggleButtons::make('publication')
                                 ->visible(fn(string $operation) => $operation !== 'create')
@@ -106,41 +107,37 @@ class FilamentNewsResource extends Resource
                     ]),
                 Section::make()
                     ->heading(__('filament-news-feed::form.headlines.content'))
+                    ->hiddenOn('view')
                     ->columnSpanFull()
                     ->schema([
                         TextInput::make('headline')
                             ->label(__('filament-news-feed::form.fields.headline'))
+                            ->live(true)
                             ->required(),
                         Select::make('type')
                             ->label(__('filament-news-feed::form.fields.type'))
+                            ->live(false, 0)
                             ->selectablePlaceholder(false)
                             ->default(FilamentNewsTypeEnum::INFO)
                             ->options(FilamentNewsTypeEnum::class)
                             ->required(),
                         RichEditor::make('content')
+                            ->live(false, 500)
                             ->label(__('filament-news-feed::form.fields.content'))
                             ->columnSpanFull()
                             ->required(),
                     ]),
                 Section::make()->heading(__('filament-news-feed::form.headlines.preview'))
                     ->columnSpanFull()
-                    ->collapsible()
-                    ->collapsed(fn(string $operation) => $operation !== 'view')
-                    ->headerActions([
-                        Action::make('refreshPreview')
-                            ->hidden(fn(string $operation) => $operation === 'view')
-                            ->label(__('filament-news-feed::form.update_preview'))
-                            ->icon('heroicon-o-arrow-path')
-                            ->action(fn () => null),
-                    ])
                     ->schema([
                         TextEntry::make('preview')
                             ->hiddenLabel()
                             ->state(function (Get $get): HtmlString {
+                                $content_text = strip_tags($get('content') ?: '');
                                 $news = (new FilamentNews)->forceFill([
-                                    'headline'     => $get('headline') ?: __('filament-news-feed::form.fields.content'),
-                                    'content'      => $get('content') ?: ('<p>' . __('filament-news-feed::form.fields.content') . '</p>'),
-                                    'type'         => $get('type'),
+                                    'headline'     => $get('headline') ?: __('filament-news-feed::form.fields.headline'),
+                                    'content'      => filled($content_text) ? $get('content') : ('<p>' . __('filament-news-feed::form.fields.content') . '</p>'),
+                                    'type'         => $get('type') ?: FilamentNewsTypeEnum::INFO,
                                     'published_at' => Carbon::now(),
                                 ]);
                                 $news->is_read = false;
@@ -158,11 +155,14 @@ class FilamentNewsResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->label(__('filament-news-feed::table.fields.identifier')),
+                    ->label(__('filament-news-feed::table.fields.identifier'))
+                    ->toggleable()
+                    ->toggledHiddenByDefault(),
                 TextColumn::make('headline')
                     ->label(__('filament-news-feed::table.fields.headline')),
                 TextColumn::make('creator.name')
                     ->formatStateUsing(fn (?FilamentNews $record) => $record?->creator?->getNewsMaintainerName())
+                    ->toggleable()
                     ->label(__('filament-news-feed::table.fields.creator')),
                 TextColumn::make('published_at')
                     ->label(__('filament-news-feed::table.fields.published_at'))

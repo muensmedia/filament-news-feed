@@ -8,4 +8,6 @@ use Muensmedia\FilamentNewsFeed\Filament\Resources\FilamentNewsResource;
 class CreateFilamentNews extends CreateRecord
 {
     protected static string $resource = FilamentNewsResource::class;
+
+    protected static bool $canCreateAnother = false;
 }
