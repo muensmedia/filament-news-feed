@@ -17,47 +17,52 @@ The plugin comes with a *news list*, *editing UI* and a *latest news* widget. Ea
 - Laravel v12 - v13
 - [`filament/filament`](https://github.com/filamentphp/filament) v4 - v5
 
-## Preview
-
-### Creation Form
-<div align="center">
-    <img src="./.github/images/creation-form.png" style="max-width: 80%;" alt=""/>
-</div>
-
+## Features
 
 ### News Feed
-<div align="center">
-    <img src="./.github/images/news-feed.png" style="max-width: 80%;" alt=""/>
-</div>
+
+You can add a dedicated page to Filament that displays all news entries as a list. The first unread entry is expanded by default. A "New!" badge marks entries that the current user has not read yet.
+
+The page itself has a number badge showing the amount of unread news.
+
+<img src="./.github/images/nav.png" alt=""/>
+
+<img src="./.github/images/list.png" alt=""/>
+
+In addition to displaying your news feed as a page and within the navigation area, you may also add a widget to any dashboard that will show a preview of the first unread news entry and link to the news feed. If the user does not have any unread news, the widget will disappear entirely.
+
+<img src="./.github/images/widget.png" alt=""/>
+
+### Creation workflow
+
+The creation of news entries is straight forward and uses default filament components (tables and forms). For each news entry, you may enter a title and content (supports rich text), as well as a news type that controls the icon. You may also give an internal name that is not visible to normal users, to use for internal purposes.
+
+<img src="./.github/images/res-list.png" alt=""/>
+
+<img src="./.github/images/res-form.png" alt=""/>
+
 
 ## Installation
 
-### Require the package
+- Require the package
 ```bash
 composer require muensmedia/filament-news-feed
 ```
-
-### Publish and run migration
-
+- Publish and run migration
 ```bash
 php artisan vendor:publish --tag=filament-news-feed-migrations &&
 php artisan migrate
 ```
-
-### Include the plugin's css in your theme
+- Include the plugin's css in your theme
 ```css
 @import '../../../../vendor/muensmedia/filament-news-feed/resources/css/plugin.css';
 ```
-
-### (optional) Publish Blade views or translations
-
+- *(optional)* Publish Blade views or translations
 ```bash
 php artisan vendor:publish --tag=filament-news-feed-views
 php artisan vendor:publish --tag=filament-news-feed-translations
 ```
-
-### Add traits to User Model
-
+- Add traits to User Model
 ```php
 //In your User model
 use ReadsFilamentNews, MaintainsFilamentNews;
@@ -74,9 +79,7 @@ public function canMaintainFilamentNews(): bool
     return false;
 }
 ```
-
-### Register Plugin
-
+- Register Plugin
 ```php
 //In your PanelProvider
 public function panel(Panel $panel): Panel
@@ -92,9 +95,7 @@ public function panel(Panel $panel): Panel
         ])
 }
 ```
-
-### (optional) Configure Page and Resource
-
+- *(optional)* Configure Page and Resource
 ```php
 // You can extend both FilamentNewsPage and FilamentNewsResource
 // and provide them to the plugin.
